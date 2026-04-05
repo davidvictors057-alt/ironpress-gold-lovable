@@ -1,6 +1,8 @@
-import { HeartPulse, Pill, AlertCircle, TrendingDown } from "lucide-react";
+import { useState } from "react";
+import { HeartPulse, Pill, CircleAlert as AlertCircle, TrendingDown, Activity } from "lucide-react";
 import { ScatterChart, Scatter, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import { motion } from "framer-motion";
+import HormoneProtocol from "@/components/hormone/HormoneProtocol";
 
 const HEALTH_DATA = [
   { session: 1, pain: 2, performance: 99 }, { session: 2, pain: 3, performance: 97 },
@@ -23,20 +25,52 @@ const PAIN_LOG = [
 ];
 
 export default function Health() {
+  const [activeTab, setActiveTab] = useState<"health" | "hormone">("health");
+
   return (
-    <div className="pb-6 bg-grid">
-      <div className="px-4 pt-6 pb-3">
-        <h1 className="text-3xl font-black text-white" style={{ fontFamily: "Bebas Neue, sans-serif", letterSpacing: 3 }}>
-          SAÚDE
-        </h1>
-        <p className="text-gray-500 text-xs">Monitoramento físico e suplementação</p>
+    <div className="pb-6" style={{ background: "#0A0A0A" }}>
+      {/* Header */}
+      <div className="px-4 pt-6 pb-4">
+        <div className="flex items-center gap-3 mb-4">
+          <div className="w-10 h-10 rounded-xl bg-[#F5B700]/10 border border-[#F5B700]/30 flex items-center justify-center">
+            <HeartPulse size={20} className="text-[#F5B700]" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-black text-white uppercase tracking-[0.15em]" style={{ fontFamily: "Bebas Neue, sans-serif" }}>
+              SAÚDE
+            </h1>
+            <p className="text-gray-500 text-xs">Monitoramento e protocolos</p>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="grid grid-cols-2 gap-2">
+          {(["health", "hormone"] as const).map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-all ${
+                activeTab === tab
+                  ? "bg-[#F5B700] text-black"
+                  : "bg-[#1A1A1A] border border-[#2A2A2A] text-gray-400"
+              }`}
+            >
+              {tab === "health" ? "Saúde" : "Protocolo"}
+            </button>
+          ))}
+        </div>
       </div>
 
+      {activeTab === "health" ? (
+        <div className="space-y-4">{/* Conteúdo de saúde */}
+
       {/* Pain vs Performance scatter */}
-      <div className="mx-4 mb-4 card p-4">
+      <div className="mx-4 mb-4 rounded-2xl p-5" style={{ background: "#1A1A1A", border: "1px solid #2A2A2A" }}>
         <div className="flex items-center gap-2 mb-4">
-          <TrendingDown size={15} className="text-[#F5B700]" />
-          <span className="section-header">Dor vs Performance</span>
+          <Activity size={15} className="text-[#F5B700]" />
+          <span className="text-xs font-bold uppercase tracking-[0.15em]" style={{ color: "#F5B700" }}>
+            Dor vs Performance
+          </span>
         </div>
         <ResponsiveContainer width="100%" height={170}>
           <ScatterChart margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
@@ -67,7 +101,8 @@ export default function Health() {
                 initial={{ opacity: 0, x: -6 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="card p-3 flex items-center justify-between"
+                className="rounded-xl p-4 flex items-center justify-between"
+                style={{ background: "#1A1A1A", border: "1px solid #2A2A2A" }}
               >
                 <div>
                   <p className="text-white text-sm font-medium">{p.region}</p>
@@ -101,7 +136,8 @@ export default function Health() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                className="card p-3"
+                className="rounded-xl p-4"
+                style={{ background: "#1A1A1A", border: "1px solid #2A2A2A" }}
               >
                 <div className="flex justify-between mb-1.5">
                   <div>
@@ -120,6 +156,12 @@ export default function Health() {
           })}
         </div>
       </div>
+        </div>
+      ) : (
+        <div className="px-4">
+          <HormoneProtocol />
+        </div>
+      )}
     </div>
   );
 }

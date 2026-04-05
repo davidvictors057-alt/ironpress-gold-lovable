@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Play, Crown, Activity, Plus, Trash2, Search, Filter } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import BiomechAnalysisPanel from "@/components/biomech/BiomechAnalysisPanel";
+import BiomechAnalysisPanelV2 from "@/components/biomech/BiomechAnalysisPanelV2";
 import VideoPlayerCapture from "@/components/video/VideoPlayerCapture";
 import { storageService } from "@/services/storage/storageService";
 import type { VideoRecord } from "@/types";
@@ -289,7 +289,7 @@ export default function Videos() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <BiomechAnalysisPanel
+            <BiomechAnalysisPanelV2
               video={analyzeVideo}
               onClose={() => setAnalyzeVideo(null)}
             />

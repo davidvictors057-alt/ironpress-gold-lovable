@@ -2,22 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Gold/Dark Design System ────────────────────────────────── */
+/* ── Gold/Dark Design System (Based on Screenshots) ─────────── */
 :root {
   --gold: #F5B700;
-  --gold-dim: rgba(245, 183, 0, 0.15);
-  --gold-border: rgba(245, 183, 0, 0.35);
-  --surface-0: #050505;
-  --surface-1: #0A0A0A;
-  --surface-2: #111111;
-  --surface-3: #1A1A1A;
-  --surface-4: #2A2A2A;
+  --gold-dim: rgba(245, 183, 0, 0.08);
+  --gold-border: rgba(245, 183, 0, 0.3);
+  --surface-0: #0A0A0A;
+  --surface-1: #111111;
+  --surface-2: #1A1A1A;
+  --surface-3: #2A2A2A;
+  --surface-4: #333333;
   --text-primary: #FFFFFF;
-  --text-secondary: #B0B0B0;
+  --text-secondary: #999999;
   --text-muted: #666666;
-  --green-bio: #4ade80;
+  --green-bio: #10B981;
   --red-alert: #ef4444;
-  --orange-accent: #FF8C00;
+  --orange-accent: #F59E0B;
 }
 
 * {
@@ -41,14 +41,16 @@ html, body, #root {
 /* ── Utility Classes ─────────────────────────────────────────── */
 @layer components {
   .card {
-    @apply rounded-2xl border bg-[#111111];
-    border-color: var(--surface-4);
+    @apply rounded-2xl border;
+    background: #1A1A1A;
+    border-color: #2A2A2A;
   }
 
   .card-gold {
-    @apply rounded-2xl border bg-[#111111];
-    border-color: var(--gold-border);
-    box-shadow: 0 0 12px rgba(245, 183, 0, 0.08);
+    @apply rounded-2xl border;
+    background: #1A1A1A;
+    border-color: rgba(245, 183, 0, 0.3);
+    box-shadow: 0 0 16px rgba(245, 183, 0, 0.1);
   }
 
   .btn-gold {
@@ -101,13 +103,14 @@ html, body, #root {
 
   .metric-card {
     @apply rounded-xl p-3;
-    background: var(--surface-1);
-    border: 1px solid var(--surface-4);
+    background: #1A1A1A;
+    border: 1px solid #2A2A2A;
   }
 
   .section-header {
     @apply text-xs font-bold uppercase tracking-[0.15em];
-    color: var(--gold);
+    color: #F5B700;
+    font-family: "DM Sans", sans-serif;
   }
 
   /* AI Scan animation */
